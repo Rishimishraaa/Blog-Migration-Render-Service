@@ -43,7 +43,7 @@ class RenderControllerTest {
         response.setRenderTimeMs(1200);
         response.setRenderedAt(Instant.parse("2026-01-01T00:00:00Z"));
 
-        when(renderService.render(eq("https://example.com/page"), eq(2000), eq("networkidle")))
+        when(renderService.render(eq("https://example.com/page"), eq(2000), eq("networkidle"), any()))
                 .thenReturn(response);
 
         mockMvc.perform(post("/api/render")
@@ -68,7 +68,7 @@ class RenderControllerTest {
         RenderResponse response = new RenderResponse();
         response.setUrl("https://example.com");
         response.setHtml("<html></html>");
-        when(renderService.render(eq("https://example.com"), eq(null), eq(null))).thenReturn(response);
+        when(renderService.render(eq("https://example.com"), eq(null), eq(null), any())).thenReturn(response);
 
         mockMvc.perform(get("/api/render").param("url", "https://example.com"))
                 .andExpect(status().isOk())
@@ -87,7 +87,7 @@ class RenderControllerTest {
 
     @Test
     void renderFailure_returns502() throws Exception {
-        when(renderService.render(any(), any(), any()))
+        when(renderService.render(any(), any(), any(), any()))
                 .thenThrow(new RenderException("Failed to render URL: https://example.com/broken"));
 
         mockMvc.perform(get("/api/render").param("url", "https://example.com/broken"))

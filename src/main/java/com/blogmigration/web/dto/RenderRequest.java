@@ -21,6 +21,11 @@ public class RenderRequest {
      */
     private String waitUntil;
 
+    /**
+     * Whether to block heavy resources (images, stylesheets, fonts, media).
+     */
+    private Boolean blockHeavyResources;
+
     public String getUrl() {
         return url;
     }
@@ -43,5 +48,13 @@ public class RenderRequest {
 
     public void setWaitUntil(String waitUntil) {
         this.waitUntil = waitUntil;
+    }
+
+    public Boolean getBlockHeavyResources() {
+        return blockHeavyResources;
+    }
+
+    public void setBlockHeavyResources(Boolean blockHeavyResources) {
+        this.blockHeavyResources = blockHeavyResources;
     }
 }
